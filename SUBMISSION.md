@@ -9,7 +9,7 @@ GitHub release with the same zip: https://github.com/harisleadgen/md-for-agents/
 - A WordPress.org account with a valid, regularly checked email. Register at https://login.wordpress.org/register.
 - Whitelist `plugins@wordpress.org` in your email client.
 - **2FA enabled** at https://profiles.wordpress.org/me/profile/security. The upload handler can block accounts that must use 2FA but have not enabled it.
-- The plugin zip: `dist/md-for-agents-0.2.1.zip` (53,577 bytes).
+- The plugin zip: `dist/md-for-agents-0.2.1.zip` (53,590 bytes).
 - A browser logged in to WordPress.org.
 
 Use the account that should own the plugin. The submitting account gets commit access after approval. If you use the wrong account, reply to the submission email immediately; do not resubmit.
@@ -24,8 +24,8 @@ Use the account that should own the plugin. The submitting account gets commit a
 | Tested up to | `7.1` |
 | Requires PHP | `7.4` |
 | License | GPLv2 or later |
-| Zip | 53,577 bytes |
-| SHA-256 | `dc2f8db7350abf1c1714a50da6a1db2a8d793c1724aaf76bf2ddb0cde7361639` |
+| Zip | 53,590 bytes |
+| SHA-256 | `1dac60d55df537976b2710ff1d3b4d540608a21d4ec5e8d09d8037ae607d4124` |
 | Plugin Check | No errors |
 | Readme validator | No warnings; three notes (Contributors, screenshots, donate link) |
 
@@ -109,9 +109,9 @@ svn ci -m "Add .md for Agents directory assets"
 
 ## Current links
 
-- Plugin URI: https://rankonaisearch.com/
+- Plugin URI: https://github.com/harisleadgen/md-for-agents
 - Author URI: https://rankonaisearch.com/
 - GitHub: https://github.com/harisleadgen/md-for-agents
 - Release: https://github.com/harisleadgen/md-for-agents/releases/tag/v0.2.1
 
-The “Visit plugin site” link comes from the `Plugin URI` header. It now points to your homepage.
+The “Visit plugin site” link comes from the `Plugin URI` header. It now points to the GitHub repository, which is plugin-specific. The `Author URI` remains your homepage.

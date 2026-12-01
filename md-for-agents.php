@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       .md for Agents
- * Plugin URI:        https://rankonaisearch.com/
+ * Plugin URI:        https://github.com/harisleadgen/md-for-agents
  * Description:       Serve Markdown to AI agents, publish llms.txt, expose agent search, and estimate token savings. Self-hosted, no external service.
  * Version:           0.2.1
  * Requires at least: 6.4

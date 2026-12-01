@@ -1,7 +1,7 @@
 # .md for Agents 0.2.1: test report
 
 **Date:** 1 December 2026
-**Build:** `dist/md-for-agents-0.2.1.zip` (53,577 bytes; SHA-256 `dc2f8db7350abf1c1714a50da6a1db2a8d793c1724aaf76bf2ddb0cde7361639`; plugin name `.md for Agents`; slug `md-for-agents`)
+**Build:** `dist/md-for-agents-0.2.1.zip` (53,590 bytes; SHA-256 `1dac60d55df537976b2710ff1d3b4d540608a21d4ec5e8d09d8037ae607d4124`; plugin name `.md for Agents`; slug `md-for-agents`)
 **Verdict:** PASS for staging and user acceptance. Plugin Check clean. Version matrix green.
 
 
@@ -47,7 +47,7 @@ Minimum supported stack: **WordPress 6.4 / PHP 7.4**. Tested clean.
 | 8.1 | 6.7 | 200 text/markdown | 200 text/markdown | 200 text/markdown |
 | 8.4 | latest | 200 text/markdown | 200 text/markdown | 200 text/markdown |
 
-All four combos booted, installed the plugin from the zip, and served Markdown. The matrix was rerun against the final 53,577-byte 0.2.1 zip after the rename and compliance fixes; all four returned 200 for home, post query, and search.
+All four combos booted, installed the plugin from the zip, and served Markdown. The matrix was rerun against the final 53,590-byte 0.2.1 zip after the rename and compliance fixes; all four returned 200 for home, post query, and search.
 
 
 ## 4. Endpoint results
@@ -149,7 +149,7 @@ Analytics are aggregate and do not store IP addresses, cookies, page content, or
 8. **Plugin Check findings:** removed BOMs from silence files, replaced `parse_url` with `wp_parse_url`, renamed the plugin to remove the restricted word, sanitized `REQUEST_URI`, added targeted nonce ignores, normalized line endings, and documented slow maintenance queries.
 9. **Conflicting cache headers:** removed `Expires` and `Pragma` from Markdown responses.
 10. **Linked images were lost:** anchors with only an image now produce `[![alt](src)](href)`.
-11. **Commercial link on public pages:** the agent documentation link pointed to the author site. It now points to the WordPress.org plugin page. The “Visit plugin site” header still uses the requested homepage.
+11. **Commercial link on public pages:** the agent documentation link pointed to the author site. It now points to the WordPress.org plugin page. The “Visit plugin site” header now points to the plugin-specific GitHub repository.
 12. **Master switch did not cover search or llms:** disabling Markdown delivery left `/.well-known/search` and `/llms.txt` public. Both now check the master switch.
 13. **Path exclusions were partial:** excluded prefixes were ignored by search, `llms.txt`, the home listing, and export. All now use the same eligibility check.
 14. **Search body was unbounded:** the `QUERY` body is now read with a 4 KB cap before the query is trimmed to 200 characters.
@@ -192,7 +192,7 @@ PHP 7.4.33, 8.2.29, and 8.4.28 lint clean. `tests/run.php`: **26 tests, 0 failur
 - `llms-full.txt` is generated on demand and can be heavy on large sites on the first request after cache expiry.
 - Tested databases: MySQL 8.4 and SQLite. MariaDB was not tested.
 - No screenshots, banner, or icon yet. These are optional directory assets.
-- The plugin URI points to https://rankonaisearch.com/. Contributors, screenshots, and a donate link are optional readme notes.
+- The Plugin URI points to https://github.com/harisleadgen/md-for-agents; the Author URI remains https://rankonaisearch.com/. Contributors, screenshots, and a donate link are optional readme notes.
 
 
 ## 11. Reproduce
