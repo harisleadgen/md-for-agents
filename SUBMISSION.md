@@ -20,7 +20,7 @@ The package is ready:
 | Tested up to | `7.1` |
 | Requires PHP | `7.4` |
 | License | GPLv2 or later |
-| Zip | 45,625 bytes |
+| Zip | 52,313 bytes |
 | Plugin Check | No errors |
 | Readme validator | No warnings |
 

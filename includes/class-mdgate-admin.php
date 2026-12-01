@@ -60,6 +60,7 @@ class MDGATE_Admin {
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_action( 'admin_post_mdgate_flush', array( $this, 'flush' ) );
+		add_action( 'admin_init', array( $this, 'privacy_policy' ) );
 		add_action( 'add_meta_boxes', array( $this, 'meta_box' ) );
 		add_action( 'save_post', array( $this, 'save_meta_box' ), 10, 2 );
 	}
@@ -202,6 +203,24 @@ class MDGATE_Admin {
 			)
 		);
 		exit;
+	}
+
+	/**
+	 * Add suggested privacy policy text.
+	 *
+	 * @return void
+	 */
+	public function privacy_policy() {
+		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
+			return;
+		}
+
+		$content  = '<p>' . esc_html__( 'mdgate stores aggregated request analytics in a custom database table: the page URL, user agent, conversion outcome, content-limit flags, request count, and estimated input and output tokens.', 'mdgate' ) . '</p>';
+		$content .= '<p>' . esc_html__( 'It does not store IP addresses, cookies, page content, or credentials. The default retention is 90 days and can be changed in settings.', 'mdgate' ) . '</p>';
+		$content .= '<p>' . esc_html__( 'The public search endpoint caches query results for one hour. A rate limiter stores a salted hash of the visitor IP address for one minute.', 'mdgate' ) . '</p>';
+		$content .= '<p>' . esc_html__( 'No data is sent to third parties.', 'mdgate' ) . '</p>';
+
+		wp_add_privacy_policy_content( 'mdgate', wp_kses_post( $content ) );
 	}
 
 	/**
