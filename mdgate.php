@@ -2,13 +2,13 @@
 /**
  * Plugin Name:       mdgate
  * Plugin URI:        https://rankonaisearch.com/
- * Description:       Serve Markdown to AI agents, publish llms.txt, expose agent search, and measure token savings. Self-hosted, no external service.
+ * Description:       Serve Markdown to AI agents, publish llms.txt, expose agent search, and estimate token savings. Self-hosted, no external service.
  * Version:           0.2.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            RankOnAI
  * Author URI:        https://rankonaisearch.com
- * License:           GPL v2 or later
+ * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       mdgate
  * Domain Path:       /languages

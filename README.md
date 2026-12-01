@@ -89,7 +89,7 @@ The zip is written to `dist/mdgate-<version>.zip`. The build script:
 
 ## WordPress.org submission
 
-- Replace `Contributors: rankonai` in `readme.txt` with your WordPress.org username.
+- Add `Contributors:` with your WordPress.org username to `readme.txt` if you want contributor credit.
 - Keep `Stable tag` in `readme.txt` in sync with the plugin version.
 - Add icons, banners and screenshots to the top-level SVN `assets/` folder (not the zip).
 - Run `build/package.ps1` and upload `dist/mdgate-<version>.zip` to the plugin review queue.
@@ -100,7 +100,7 @@ The zip is written to `dist/mdgate-<version>.zip`. The build script:
 - **Fail open.** If conversion fails, the normal HTML page is served.
 - **Rendered HTML, not source.** CSS, PHP, and JavaScript are not converted.
 - **Loopback first.** The plugin fetches the public page to capture theme and builder output, then falls back to post content if the host blocks loopback.
-- **Separate cache entries.** `.md` and `?output_format=md` are cache-safe; `Accept` responses are `private, no-store` because many page caches ignore `Vary`.
+- **Cache behavior.** `.md` and `?output_format=md` are separate URLs, but some caches ignore query strings, so `.md` is the reliable route. `Accept` responses are `private, no-store` because many page caches ignore `Vary`.
 - **No third-party calls.** The only HTTP request is to the site's own public URL.
 
 ## License

@@ -24,7 +24,7 @@ mdgate makes your WordPress content readable by AI agents. Browsers get the norm
 * `agent:*` discovery tags in the page head.
 * `/llms.txt` and an optional `/llms-full.txt`.
 * Aggregated analytics: requests, outcomes, token estimates, top pages and agents.
-* A one-click export of the whole site as a zip of `.md` files.
+* A one-click export of up to 500 posts as a zip of `.md` files, with `manifest.json` and optional `llms.txt`.
 * A per-post opt-out.
 
 = How it works =
@@ -34,7 +34,7 @@ mdgate makes your WordPress content readable by AI agents. Browsers get the norm
 3. It serves a cached copy, or renders the page, strips the theme chrome and converts the content.
 4. It sends Markdown with the correct headers and records the request.
 
-When you save a post, its Markdown copy is invalidated and rebuilt.
+When you save a post, its cached Markdown is invalidated; the next request rebuilds it.
 
 = Output =
 
@@ -97,7 +97,7 @@ Edit the post and check **Disable Markdown for this content** in the mdgate box.
 
 = Why does an agent still receive HTML? =
 
-A page cache or CDN may answer before WordPress runs. Use the `.md` URL or the `?output_format=md` URL; both are separate cache entries. The plugin advertises them in the page head and the `Link` header.
+A page cache or CDN may answer before WordPress runs. Use the `.md` URL or the `?output_format=md` URL. They are separate URLs, but some caches ignore query strings, so `.md` is the reliable route. The plugin advertises both in the page head and the `Link` header.
 
 = Is the search endpoint public? =
 
@@ -105,7 +105,7 @@ Yes, it is meant for agents. It is rate-limited, cached for one hour, and can be
 
 = Does it support multisite? =
 
-The plugin works per site. Network-wide settings and per-site cleanup are planned for a later release.
+The plugin works per site. Network-wide settings are planned for a later release. Uninstall removes data for each site when **Delete data on uninstall** is enabled.
 
 = What data is stored? =
 

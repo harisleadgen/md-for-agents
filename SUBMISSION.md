@@ -9,7 +9,7 @@ GitHub release with the same zip: https://github.com/harisleadgen/mdgate/release
 - A WordPress.org account with a valid, regularly checked email. Register at https://login.wordpress.org/register.
 - Whitelist `plugins@wordpress.org` in your email client.
 - **2FA enabled** at https://profiles.wordpress.org/me/profile/security. The upload handler can block accounts that must use 2FA but have not enabled it.
-- The plugin zip: `dist/mdgate-0.2.0.zip` (52,306 bytes).
+- The plugin zip: `dist/mdgate-0.2.0.zip` (52,525 bytes).
 - A browser logged in to WordPress.org.
 
 Use the account that should own the plugin. The submitting account gets commit access after approval. If you use the wrong account, reply to the submission email immediately; do not resubmit.
@@ -24,9 +24,9 @@ Use the account that should own the plugin. The submitting account gets commit a
 | Tested up to | `7.1` |
 | Requires PHP | `7.4` |
 | License | GPLv2 or later |
-| Zip | 52,306 bytes |
+| Zip | 52,525 bytes |
 | Plugin Check | No errors |
-| Readme validator | No warnings; three optional notes |
+| Readme validator | No warnings; three notes (Contributors, screenshots, donate link) |
 
 The form does **not** ask for a plugin name or description. WordPress reads both from the zip: `Plugin Name:` and `readme.txt`.
 
@@ -66,11 +66,18 @@ You receive **mdgate has been approved!** with the SVN URL and public URL. Commi
 
 Set the SVN password at https://profiles.wordpress.org/me/profile/edit/group/3/?screen=svn-password.
 
-```bash
+Run these commands in PowerShell from the repository parent folder. Replace the source path if your copy lives elsewhere.
+
+```powershell
 svn co https://plugins.svn.wordpress.org/mdgate mdgate-svn
-cd mdgate-svn
-cp -R ../mdgate/{mdgate.php,uninstall.php,readme.txt,LICENSE,index.php,includes,admin,assets,languages} trunk/
-svn add trunk/*
+Set-Location mdgate-svn
+
+$src = "C:\Users\haris\Documents\Default Project\mdgate"
+Copy-Item "$src\mdgate.php","$src\uninstall.php","$src\readme.txt","$src\LICENSE","$src\index.php" .\trunk
+Copy-Item "$src\includes","$src\admin","$src\assets","$src\languages" .\trunk -Recurse
+
+svn add --force trunk
+svn status
 svn ci -m "Add mdgate 0.2.0"
 svn cp trunk tags/0.2.0
 svn ci -m "Tag mdgate 0.2.0"
@@ -78,11 +85,20 @@ svn ci -m "Tag mdgate 0.2.0"
 
 The plugin goes live as soon as you commit to SVN. Do not commit until you are ready.
 
-Keep the main plugin file and `readme.txt` at the root of `trunk/`. Do not put them in a subfolder.
+Keep the main plugin file and `readme.txt` at the root of `trunk/`. Do not put them in a subfolder. Do not upload `build/`, `dist/`, `tests/`, `.git/`, `.agents/`, `README.md`, `SUBMISSION.md`, or `TEST-REPORT.md`.
+
+If you add directory art, put it in the top-level `assets/` folder, not in `trunk/assets/`:
+
+```powershell
+if (-not (Test-Path .\assets)) { svn mkdir assets }
+Copy-Item "C:\path\to\art\*" .\assets
+svn add --force assets
+svn ci -m "Add mdgate directory assets"
+```
 
 ## Optional before submission
 
-- Add your WordPress.org username to `Contributors:` in `readme.txt` for contributor credit. The submitting account is linked automatically.
+- Add your WordPress.org username to `Contributors:` in `readme.txt` for contributor credit. This is recommended, but the validator reports it as a note. The submitting account is linked automatically.
 - Add a `== Screenshots ==` section and put screenshots in the top-level SVN `assets/` folder after approval.
 - Add a donate link if you want one.
 

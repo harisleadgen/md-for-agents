@@ -178,8 +178,8 @@ PHP 7.4.33 and 8.4.28 lint clean. `tests/run.php`: **26 tests, 0 failures**.
 - Loopback rendering can fall back to post content on locked-down hosts.
 - Export is capped at 500 items per run.
 - Tested databases: MySQL 8.4 and SQLite. MariaDB was not tested.
-- No screenshots, banner, or icon yet.
-- The plugin URI points to https://rankonaisearch.com/. The Contributors field and screenshots are still to be added before submission.
+- No screenshots, banner, or icon yet. These are optional directory assets.
+- The plugin URI points to https://rankonaisearch.com/. Contributors, screenshots, and a donate link are optional readme notes.
 
 
 ## 11. Reproduce
@@ -205,4 +205,4 @@ powershell -ExecutionPolicy Bypass -File build/package.ps1
 
 ## 12. Recommendation
 
-The plugin is ready for the next stage: install it on a staging copy of a real production site, test the actual theme/page builder, and then add WP-CLI, REST, and multisite before the WordPress.org submission. The core behavior, admin UI, export, analytics, security rules, update path, and uninstall path have all been exercised.
+The plugin is ready for WordPress.org submission review. The core behavior, admin UI, export, analytics, security rules, update path, and uninstall path have all been exercised. The next stage is a staging install on a production theme or page builder, followed by WP-CLI, REST, and multisite improvements.
