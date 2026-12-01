@@ -1,5 +1,9 @@
 # Submit mdgate to WordPress.org
 
+**Status:** Ready to upload. The only remaining step is your WordPress.org login.
+
+GitHub release with the same zip: https://github.com/harisleadgen/mdgate/releases/tag/v0.2.0
+
 ## What you need
 
 - A WordPress.org account. Register at https://login.wordpress.org/register.
@@ -25,6 +29,8 @@ The package is ready:
 | Readme validator | No warnings |
 
 The plugin name produces `https://wordpress.org/plugins/mdgate`. You cannot rename the slug after approval.
+
+Readme validator result: notes only. Contributors, screenshots, and a donate link are optional.
 
 ## Submit
 
