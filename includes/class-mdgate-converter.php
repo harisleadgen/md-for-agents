@@ -825,7 +825,12 @@ class MDGATE_Converter {
 			$text = $this->render_image( $images->item( 0 ) );
 		}
 
-		$href  = $this->resolve_url( $href );
+		$href = $this->resolve_url( $href );
+
+		if ( '' === $href ) {
+			return $text;
+		}
+
 		$title = trim( $el->getAttribute( 'title' ) );
 		$dest  = $this->escape_destination( $href );
 
@@ -860,9 +865,15 @@ class MDGATE_Converter {
 			return '';
 		}
 
+		$src = $this->resolve_url( $src );
+
+		if ( '' === $src ) {
+			return '';
+		}
+
 		$alt   = str_replace( array( '[', ']' ), array( '\[', '\]' ), $this->one_line( $el->getAttribute( 'alt' ) ) );
 		$title = trim( $el->getAttribute( 'title' ) );
-		$out   = '![' . $alt . '](' . $this->escape_destination( $this->resolve_url( $src ) );
+		$out   = '![' . $alt . '](' . $this->escape_destination( $src );
 
 		if ( '' !== $title ) {
 			$out .= ' "' . str_replace( '"', '\\"', $title ) . '"';
@@ -1368,6 +1379,13 @@ class MDGATE_Converter {
 
 		if ( '' === $url ) {
 			return '';
+		}
+
+		if ( preg_match( '#^([a-z][a-z0-9+.-]*):#i', $url, $matches ) ) {
+			$scheme = strtolower( $matches[1] );
+			if ( ! in_array( $scheme, array( 'http', 'https', 'mailto', 'tel', 'sms', 'ftp' ), true ) ) {
+				return '';
+			}
 		}
 
 		if ( '#' === $url[0] ) {

@@ -248,7 +248,7 @@ class MDGATE_Endpoints {
 		$data = $this->service->markdown( $post );
 
 		if ( empty( $data['markdown'] ) || '' === trim( $data['markdown'] ) ) {
-			if ( 'md' === $method ) {
+			if ( 'md' === $method || 'query' === $method ) {
 				$this->not_found();
 			}
 			return;
@@ -258,7 +258,9 @@ class MDGATE_Endpoints {
 
 		$request_method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : 'GET';
 
-		$this->send_headers( $this->page_url( $post ), $method, $data, $outcome );
+		if ( ! $this->send_headers( $this->page_url( $post ), $method, $data, $outcome ) ) {
+			exit;
+		}
 
 		if ( 'HEAD' !== $request_method ) {
 			echo $data['markdown']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- text/markdown.
@@ -297,7 +299,9 @@ class MDGATE_Endpoints {
 		$outcome        = $this->service->outcome( $data );
 		$request_method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : 'GET';
 
-		$this->send_headers( home_url( '/' ), $method, $data, $outcome );
+		if ( ! $this->send_headers( home_url( '/' ), $method, $data, $outcome ) ) {
+			exit;
+		}
 
 		if ( 'HEAD' !== $request_method ) {
 			echo $data['markdown']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- text/markdown.
@@ -324,11 +328,11 @@ class MDGATE_Endpoints {
 	 * @param string $method Request method.
 	 * @param array  $data Result.
 	 * @param string $outcome Outcome.
-	 * @return void
+	 * @return bool
 	 */
 	private function send_headers( $url, $method, $data, $outcome ) {
 		if ( headers_sent() ) {
-			return;
+			return false;
 		}
 
 		header_remove( 'Content-Length' );
@@ -341,6 +345,7 @@ class MDGATE_Endpoints {
 		header_remove( 'Pragma' );
 
 		header( 'Content-Type: text/markdown; charset=utf-8' );
+		header( 'X-Content-Type-Options: nosniff' );
 
 		if ( ! $this->has_vary_accept() ) {
 			header( 'Vary: Accept', false );
@@ -358,6 +363,8 @@ class MDGATE_Endpoints {
 		header( 'Link: <' . esc_url_raw( $url ) . '>; rel="canonical"', false );
 
 		status_header( 200 );
+
+		return true;
 	}
 
 	/**
@@ -480,13 +487,13 @@ class MDGATE_Endpoints {
 			return '';
 		}
 
-		if ( false !== strpos( $permalink, '?' ) ) {
-			return (string) add_query_arg( 'output_format', 'md', $permalink );
-		}
-
 		$path = wp_parse_url( $permalink, PHP_URL_PATH );
 
-		if ( $path && preg_match( '/\.[a-z0-9]{2,5}$/i', $path ) ) {
+		if ( false !== strpos( $permalink, '?' ) || ( $path && preg_match( '/\.[a-z0-9]{2,5}$/i', $path ) ) ) {
+			if ( ! MDGATE_Settings::get( 'query_param' ) ) {
+				return '';
+			}
+
 			return (string) add_query_arg( 'output_format', 'md', $permalink );
 		}
 

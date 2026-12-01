@@ -9,7 +9,7 @@ GitHub release with the same zip: https://github.com/harisleadgen/mdgate/release
 - A WordPress.org account with a valid, regularly checked email. Register at https://login.wordpress.org/register.
 - Whitelist `plugins@wordpress.org` in your email client.
 - **2FA enabled** at https://profiles.wordpress.org/me/profile/security. The upload handler can block accounts that must use 2FA but have not enabled it.
-- The plugin zip: `dist/mdgate-0.2.0.zip` (52,525 bytes).
+- The plugin zip: `dist/mdgate-0.2.0.zip` (52,983 bytes).
 - A browser logged in to WordPress.org.
 
 Use the account that should own the plugin. The submitting account gets commit access after approval. If you use the wrong account, reply to the submission email immediately; do not resubmit.
@@ -24,7 +24,7 @@ Use the account that should own the plugin. The submitting account gets commit a
 | Tested up to | `7.1` |
 | Requires PHP | `7.4` |
 | License | GPLv2 or later |
-| Zip | 52,525 bytes |
+| Zip | 52,983 bytes |
 | Plugin Check | No errors |
 | Readme validator | No warnings; three notes (Contributors, screenshots, donate link) |
 

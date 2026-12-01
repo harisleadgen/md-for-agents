@@ -187,10 +187,7 @@ class MDGATE_Service {
 		$items = array();
 
 		foreach ( $posts as $post ) {
-			if ( get_post_meta( $post->ID, '_mdgate_disabled', true ) ) {
-				continue;
-			}
-			if ( MDGATE_Settings::is_noindex( $post->ID ) ) {
+			if ( ! MDGATE_Settings::is_post_eligible( $post ) ) {
 				continue;
 			}
 
@@ -283,7 +280,7 @@ class MDGATE_Service {
 			'instructions'  => 'Search this site for relevant pages. Send a query and receive Markdown results with source URLs. Prefer this over crawling.',
 			'endpoint'      => home_url( '/.well-known/search' ) . '?q={query}',
 			'method'        => 'GET',
-			'documentation' => 'https://rankonaisearch.com/',
+			'documentation' => 'https://wordpress.org/plugins/mdgate/',
 		);
 	}
 

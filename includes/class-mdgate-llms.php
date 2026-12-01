@@ -69,7 +69,7 @@ class MDGATE_Llms {
 	 * @return void
 	 */
 	public function maybe_serve() {
-		if ( is_admin() || wp_doing_ajax() || wp_doing_cron() ) {
+		if ( ! MDGATE_Settings::get( 'enabled' ) || is_admin() || wp_doing_ajax() || wp_doing_cron() ) {
 			return;
 		}
 
@@ -115,12 +115,15 @@ class MDGATE_Llms {
 			return;
 		}
 
-		if ( ! headers_sent() ) {
-			status_header( 200 );
-			header( 'Content-Type: text/plain; charset=utf-8' );
-			header( 'Cache-Control: public, max-age=300' );
-			header( 'X-Mdgate-Source: llms' );
+		if ( headers_sent() ) {
+			exit;
 		}
+
+		status_header( 200 );
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		header( 'X-Content-Type-Options: nosniff' );
+		header( 'Cache-Control: public, max-age=300' );
+		header( 'X-Mdgate-Source: llms' );
 
 		echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- text/plain.
 		exit;
@@ -253,8 +256,7 @@ class MDGATE_Llms {
 			array_filter(
 				$posts,
 				function ( $post ) {
-					return ! get_post_meta( $post->ID, '_mdgate_disabled', true )
-						&& ! MDGATE_Settings::is_noindex( $post->ID );
+					return MDGATE_Settings::is_post_eligible( $post );
 				}
 			)
 		);

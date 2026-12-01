@@ -27,7 +27,7 @@ class MDGATE_Search {
 	 * @return void
 	 */
 	public function maybe_serve() {
-		if ( ! MDGATE_Settings::get( 'search' ) || ! $this->is_endpoint() ) {
+		if ( ! MDGATE_Settings::get( 'enabled' ) || ! MDGATE_Settings::get( 'search' ) || ! $this->is_endpoint() ) {
 			return;
 		}
 
@@ -88,7 +88,7 @@ class MDGATE_Search {
 		$query = '';
 
 		if ( 'QUERY' === $method ) {
-			$raw = file_get_contents( 'php://input' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			$raw = file_get_contents( 'php://input', false, null, 0, 4096 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 			$raw = is_string( $raw ) ? trim( $raw ) : '';
 
 			if ( '' !== $raw ) {
@@ -156,11 +156,7 @@ class MDGATE_Search {
 		$out   = array();
 
 		foreach ( $posts as $post ) {
-			if ( get_post_meta( $post->ID, '_mdgate_disabled', true ) ) {
-				continue;
-			}
-
-			if ( MDGATE_Settings::is_noindex( $post->ID ) ) {
+			if ( ! MDGATE_Settings::is_post_eligible( $post ) ) {
 				continue;
 			}
 
@@ -247,14 +243,17 @@ class MDGATE_Search {
 	 * @return void
 	 */
 	private function output( $markdown, $cached ) {
-		if ( ! headers_sent() ) {
-			status_header( 200 );
-			header( 'Content-Type: text/markdown; charset=utf-8' );
-			header( 'Cache-Control: public, max-age=300' );
-			header( 'X-Robots-Tag: noindex, nofollow' );
-			header( 'Vary: Accept' );
-			header( 'X-Mdgate-Search-Cache: ' . ( $cached ? 'hit' : 'miss' ) );
+		if ( headers_sent() ) {
+			exit;
 		}
+
+		status_header( 200 );
+		header( 'Content-Type: text/markdown; charset=utf-8' );
+		header( 'X-Content-Type-Options: nosniff' );
+		header( 'Cache-Control: public, max-age=300' );
+		header( 'X-Robots-Tag: noindex, nofollow' );
+		header( 'Vary: Accept' );
+		header( 'X-Mdgate-Search-Cache: ' . ( $cached ? 'hit' : 'miss' ) );
 
 		echo $markdown; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- text/markdown.
 		exit;
@@ -271,6 +270,7 @@ class MDGATE_Search {
 		status_header( $status );
 		nocache_headers();
 		header( 'Content-Type: text/plain; charset=utf-8' );
+		header( 'X-Content-Type-Options: nosniff' );
 		echo esc_html( $message );
 		exit;
 	}

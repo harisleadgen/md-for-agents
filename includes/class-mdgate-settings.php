@@ -207,6 +207,67 @@ class MDGATE_Settings {
 	}
 
 	/**
+	 * Is a post eligible for public Markdown surfaces?
+	 *
+	 * @param WP_Post $post Post.
+	 * @return bool
+	 */
+	public static function is_post_eligible( $post ) {
+		if ( ! $post instanceof WP_Post ) {
+			return false;
+		}
+
+		if ( 'publish' !== $post->post_status || '' !== $post->post_password ) {
+			return false;
+		}
+
+		if ( ! in_array( $post->post_type, self::enabled_post_types(), true ) ) {
+			return false;
+		}
+
+		if ( get_post_meta( $post->ID, '_mdgate_disabled', true ) ) {
+			return false;
+		}
+
+		if ( function_exists( 'is_post_publicly_viewable' ) && ! is_post_publicly_viewable( $post ) ) {
+			return false;
+		}
+
+		if ( self::get( 'honor_noindex' ) && self::is_noindex( $post->ID ) ) {
+			return false;
+		}
+
+		$url = get_permalink( $post );
+
+		return ! ( $url && self::is_excluded_url( $url ) );
+	}
+
+	/**
+	 * Is a URL path excluded by the path-prefix setting?
+	 *
+	 * @param string $url URL.
+	 * @return bool
+	 */
+	public static function is_excluded_url( $url ) {
+		$path = wp_parse_url( $url, PHP_URL_PATH );
+
+		if ( ! is_string( $path ) || '' === $path ) {
+			$path = '/';
+		}
+
+		$paths = preg_split( '/\r\n|\r|\n/', (string) self::get( 'exclude_paths' ) );
+
+		foreach ( (array) $paths as $prefix ) {
+			$prefix = trim( $prefix );
+			if ( '' !== $prefix && 0 === strpos( $path, $prefix ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
 	 * Is a post marked noindex by a supported SEO plugin?
 	 *
 	 * @param int $post_id Post ID.

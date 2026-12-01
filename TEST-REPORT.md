@@ -1,7 +1,7 @@
 # mdgate 0.2.0: test report
 
 **Date:** 1 December 2026
-**Build:** `dist/mdgate-0.2.0.zip` (plugin name `mdgate`; slug `mdgate`)
+**Build:** `dist/mdgate-0.2.0.zip` (52,983 bytes; plugin name `mdgate`; slug `mdgate`)
 **Verdict:** PASS for staging and user acceptance. Plugin Check clean. Version matrix green.
 
 
@@ -19,6 +19,7 @@ The LocalWP run exposed several real bugs that are now fixed:
 - Date-based permalinks could fail `.md` resolution.
 - Custom post type search failed because the search endpoint ran before CPT registration.
 - Plugin Check found BOMs, `parse_url`, a restricted word in the plugin name, nonce warnings, and mixed line endings.
+- A final compliance pass removed the public commercial documentation link, made the master switch apply to search and `llms.txt`, applied path exclusions to every public surface, capped the search body, and added `nosniff` headers.
 
 
 ## 2. Environments tested
@@ -70,6 +71,10 @@ All four combos booted, installed the plugin from the zip, and served Markdown.
 | `/llms.txt` | 200 `text/plain` |
 | `/llms-full.txt` disabled | 404 |
 | `/llms-full.txt` enabled | 200 `text/plain` |
+| Master switch off | `.md`, `/llms.txt`, `/llms-full.txt`, and search return 404 |
+| Excluded path prefix | Post missing from search, home listing, `llms.txt`, and export |
+| `agent:documentation` | `https://wordpress.org/plugins/mdgate/` in HTML and front matter |
+| `X-Content-Type-Options` | `nosniff` on Markdown, search, and `llms.txt` responses |
 | Draft / private / password / noindex / opt-out | No Markdown; 404 or safe HTML |
 | Unknown `.md` URL | 404 `text/plain` |
 
@@ -142,6 +147,11 @@ Analytics are aggregate and do not store IP addresses, cookies, page content, or
 8. **Plugin Check findings:** removed BOMs from silence files, replaced `parse_url` with `wp_parse_url`, renamed the plugin to remove the restricted word, sanitized `REQUEST_URI`, added targeted nonce ignores, normalized line endings, and documented slow maintenance queries.
 9. **Conflicting cache headers:** removed `Expires` and `Pragma` from Markdown responses.
 10. **Linked images were lost:** anchors with only an image now produce `[![alt](src)](href)`.
+11. **Commercial link on public pages:** the agent documentation link pointed to the author site. It now points to the WordPress.org plugin page. The “Visit plugin site” header still uses the requested homepage.
+12. **Master switch did not cover search or llms:** disabling Markdown delivery left `/.well-known/search` and `/llms.txt` public. Both now check the master switch.
+13. **Path exclusions were partial:** excluded prefixes were ignored by search, `llms.txt`, the home listing, and export. All now use the same eligibility check.
+14. **Search body was unbounded:** the `QUERY` body is now read with a 4 KB cap before the query is trimmed to 200 characters.
+15. **Markdown could be served under an HTML content type:** responses now send `X-Content-Type-Options: nosniff` and stop if headers were already sent.
 
 
 ## 8. Plugin Check
@@ -152,7 +162,7 @@ Plugin Check 2.2.0 on the installed plugin:
 Success: Checks complete. No errors found.
 ```
 
-PHP 7.4.33 and 8.4.28 lint clean. `tests/run.php`: **26 tests, 0 failures**.
+PHP 7.4.33, 8.2.29, and 8.4.28 lint clean. `tests/run.php`: **26 tests, 0 failures**.
 
 
 ## 9. LocalWP site state
@@ -177,6 +187,7 @@ PHP 7.4.33 and 8.4.28 lint clean. `tests/run.php`: **26 tests, 0 failures**.
 - Page caches that ignore `Vary` can still serve HTML to `Accept` requests; `.md` and `?output_format=md` are the reliable routes.
 - Loopback rendering can fall back to post content on locked-down hosts.
 - Export is capped at 500 items per run.
+- `llms-full.txt` is generated on demand and can be heavy on large sites on the first request after cache expiry.
 - Tested databases: MySQL 8.4 and SQLite. MariaDB was not tested.
 - No screenshots, banner, or icon yet. These are optional directory assets.
 - The plugin URI points to https://rankonaisearch.com/. Contributors, screenshots, and a donate link are optional readme notes.

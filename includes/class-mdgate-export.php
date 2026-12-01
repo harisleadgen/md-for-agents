@@ -86,7 +86,7 @@ class MDGATE_Export {
 		$used     = array();
 
 		foreach ( $posts as $post ) {
-			if ( get_post_meta( $post->ID, '_mdgate_disabled', true ) || MDGATE_Settings::is_noindex( $post->ID ) ) {
+			if ( ! MDGATE_Settings::is_post_eligible( $post ) ) {
 				continue;
 			}
 
