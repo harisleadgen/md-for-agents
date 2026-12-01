@@ -132,23 +132,23 @@ Analytics are aggregate and do not store IP addresses, cookies, page content, or
 
 ## 7. Bugs found and fixed during the run
 
-1. **Blog homepage not converted** — `/index.md` returned 404 for `show_on_front=posts`. Added a home request path and a dedicated home document.
-2. **Home page picked only the first post** — the converter preferred the first `.wp-block-post-content` in the query loop. Home now uses the full listing container.
-3. **Home listing leaked hidden content** — opted-out, noindex, and password-protected posts appeared in the rendered listing. Home now builds a listing only from eligible posts.
-4. **Tables inside `<figure>` were dropped** — table blocks use `<figure class="wp-block-table">`. The figure renderer now detects and converts tables.
-5. **Cache survived code updates** — the cache key used the plugin version, but development rebuilds kept the same version. A `mdgate_version` option now flushes all caches when the version changes.
-6. **Date-permalink `.md` resolution failed** — added a slug fallback that verifies the candidate permalink before serving.
-7. **CPT search missed custom post types** — the search endpoint ran at `init` priority 1, before CPT registration. Moved to priority 100.
-8. **Plugin Check findings** — removed BOMs from silence files, replaced `parse_url` with `wp_parse_url`, renamed the plugin to remove the restricted word, sanitized `REQUEST_URI`, added targeted nonce ignores, normalized line endings, and documented slow maintenance queries.
-9. **Conflicting cache headers** — removed `Expires` and `Pragma` from Markdown responses.
-10. **Linked images were lost** — anchors with only an image now produce `[![alt](src)](href)`.
+1. **Blog homepage not converted:** `/index.md` returned 404 for `show_on_front=posts`. Added a home request path and a dedicated home document.
+2. **Home page picked only the first post:** the converter preferred the first `.wp-block-post-content` in the query loop. Home now uses the full listing container.
+3. **Home listing leaked hidden content:** opted-out, noindex, and password-protected posts appeared in the rendered listing. Home now builds a listing only from eligible posts.
+4. **Tables inside `<figure>` were dropped:** table blocks use `<figure class="wp-block-table">`. The figure renderer now detects and converts tables.
+5. **Cache survived code updates:** the cache key used the plugin version, but development rebuilds kept the same version. A `mdgate_version` option now flushes all caches when the version changes.
+6. **Date-permalink `.md` resolution failed:** added a slug fallback that verifies the candidate permalink before serving.
+7. **CPT search missed custom post types:** the search endpoint ran at `init` priority 1, before CPT registration. Moved to priority 100.
+8. **Plugin Check findings:** removed BOMs from silence files, replaced `parse_url` with `wp_parse_url`, renamed the plugin to remove the restricted word, sanitized `REQUEST_URI`, added targeted nonce ignores, normalized line endings, and documented slow maintenance queries.
+9. **Conflicting cache headers:** removed `Expires` and `Pragma` from Markdown responses.
+10. **Linked images were lost:** anchors with only an image now produce `[![alt](src)](href)`.
 
 
 ## 8. Plugin Check
 
 Plugin Check 2.2.0 on the installed plugin:
 
-```
+```text
 Success: Checks complete. No errors found.
 ```
 

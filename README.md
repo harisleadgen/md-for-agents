@@ -37,7 +37,7 @@ curl -i https://example.com/llms.txt
 
 ## Architecture
 
-```
+```text
 mdgate.php                  bootstrap and plugin header
 includes/
   class-mdgate-settings.php   options and sanitisation

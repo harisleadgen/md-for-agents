@@ -51,7 +51,7 @@ The review takes 1 to 10 days. The team aims to review new plugins within 5 busi
 
 You will receive access to the Subversion repository:
 
-```
+```text
 https://plugins.svn.wordpress.org/mdgate
 ```
 
