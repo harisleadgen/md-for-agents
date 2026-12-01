@@ -31,6 +31,10 @@ Use the account that should own the plugin. The submitting account gets commit a
 
 The form does **not** ask for a plugin name or description. WordPress reads both from the zip: `Plugin Name:` and `readme.txt`.
 
+## Naming note
+
+The `md-for-agents` slug is available. An existing plugin uses a similar “Markdown for Agents” name, so the reviewer may treat `.md for Agents` as confusingly similar. If you want to reduce that risk before uploading, choose a more distinctive display name and rebuild the zip.
+
 ## Upload
 
 1. Log in at https://login.wordpress.org/?redirect_to=https%3A%2F%2Fwordpress.org%2Fplugins%2Fdevelopers%2Fadd%2F.

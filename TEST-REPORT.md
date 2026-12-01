@@ -119,6 +119,7 @@ HTML responses send `Vary: Accept` and `Link: <…md>; rel="alternate"; type="te
 
 | Screen / action | Result |
 |---|---|
+| Admin menu | `.md for Agents`, slug `md-for-agents` |
 | Overview | 200; status, sample URL, 7-day metrics |
 | Settings | 200; all fields render; save works |
 | Analytics | 200; counts, outcomes, top pages/agents, token reduction |
@@ -175,7 +176,7 @@ PHP 7.4.33, 8.2.29, and 8.4.28 lint clean. `tests/run.php`: **26 tests, 0 failur
 - Settings are back to defaults: search on, `llms-full` off, post/page enabled, analytics on, retention 90 days.
 - Analytics table was truncated.
 - A temporary admin password was set during testing. Change it in Users > Profile.
-- The plugin's test content and caches are gone; the site is clean.
+- The plugin's test content is gone; the site is clean.
 
 
 ## 10. Known limitations
