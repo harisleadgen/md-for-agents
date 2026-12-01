@@ -1,8 +1,8 @@
-=== mdgate ===
+=== .md for Agents ===
 Tags: markdown, ai, llms, agents, seo
 Requires at least: 6.4
 Tested up to: 7.1
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -11,7 +11,7 @@ Serve clean Markdown to AI agents at .md URLs, with agent search, llms.txt, anal
 
 == Description ==
 
-mdgate makes your WordPress content readable by AI agents. Browsers get the normal site; agents get clean Markdown with the metadata they need.
+The .md for Agents plugin makes your WordPress content readable by AI agents. Browsers get the normal site; agents get clean Markdown with the metadata they need.
 
 = What it adds =
 
@@ -69,7 +69,7 @@ The Markdown response sets `Content-Type: text/markdown; charset=utf-8`, adds `V
 
 1. Upload the plugin folder to `/wp-content/plugins/`, or install the zip from **Plugins → Add New → Upload Plugin**.
 2. Activate the plugin.
-3. Open **mdgate** in the admin menu.
+3. Open **.md for Agents** in the admin menu.
 4. Open any published post and append `.md` to its URL.
 5. Optional: choose post types, access methods and analytics in **Settings**.
 
@@ -93,7 +93,7 @@ No. There are no API keys, accounts, telemetry or third-party services. The loop
 
 = How do I exclude a page? =
 
-Edit the post and check **Disable Markdown for this content** in the mdgate box. You can also exclude path prefixes in Settings.
+Edit the post and check **Disable Markdown for this content** in the .md for Agents box. You can also exclude path prefixes in Settings.
 
 = Why does an agent still receive HTML? =
 
@@ -117,6 +117,11 @@ Use the WordPress.org support forum for this plugin.
 
 == Changelog ==
 
+= 0.2.1 =
+* Renamed the plugin to .md for Agents. Slug and text domain are now `md-for-agents`.
+* Flushes cached Markdown when the new version loads.
+* Added the final compliance and security audit fixes.
+
 = 0.2.0 =
 * Added Markdown for the blog home page: `/index.md`, `Accept: text/markdown` and `?output_format=md`.
 * Flush cached Markdown when the plugin version changes.
@@ -136,6 +141,9 @@ Use the WordPress.org support forum for this plugin.
 
 == Upgrade Notice ==
 
+= 0.2.1 =
+Renamed to .md for Agents and refreshed cached Markdown.
+
 = 0.2.0 =
 Adds blog home page Markdown and automatic cache refresh after updates.
 
@@ -144,7 +152,7 @@ Initial release.
 
 == Privacy ==
 
-mdgate stores aggregated analytics in a custom database table: day, page URL, user agent, outcome, content-limit flags, request count and token estimates. It does not store IP addresses, cookies, post content or credentials. The default retention is 90 days and can be changed in Settings.
+The .md for Agents plugin stores aggregated analytics in a custom database table: day, page URL, user agent, outcome, content-limit flags, request count and token estimates. It does not store IP addresses, cookies, post content or credentials. The default retention is 90 days and can be changed in Settings.
 
 The public search endpoint receives the query text and returns public content. Queries are cached for one hour. A short-lived rate-limit counter uses a salted hash of the visitor IP address and expires after one minute.
 

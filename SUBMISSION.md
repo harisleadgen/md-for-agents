@@ -1,15 +1,15 @@
-# Submit mdgate to WordPress.org
+# Submit .md for Agents to WordPress.org
 
 **Status:** Ready to upload. Two account steps remain: enable 2FA and log in.
 
-GitHub release with the same zip: https://github.com/harisleadgen/mdgate/releases/tag/v0.2.0
+GitHub release with the same zip: https://github.com/harisleadgen/md-for-agents/releases/tag/v0.2.1
 
 ## What you need
 
 - A WordPress.org account with a valid, regularly checked email. Register at https://login.wordpress.org/register.
 - Whitelist `plugins@wordpress.org` in your email client.
 - **2FA enabled** at https://profiles.wordpress.org/me/profile/security. The upload handler can block accounts that must use 2FA but have not enabled it.
-- The plugin zip: `dist/mdgate-0.2.0.zip` (52,983 bytes).
+- The plugin zip: `dist/md-for-agents-0.2.1.zip` (53,577 bytes).
 - A browser logged in to WordPress.org.
 
 Use the account that should own the plugin. The submitting account gets commit access after approval. If you use the wrong account, reply to the submission email immediately; do not resubmit.
@@ -18,14 +18,14 @@ Use the account that should own the plugin. The submitting account gets commit a
 
 | Item | Value |
 |---|---|
-| Plugin name | `mdgate` |
-| Expected slug | `mdgate` (available) |
-| Version | `0.2.0` |
+| Plugin name | `.md for Agents` |
+| Expected slug | `md-for-agents` (available) |
+| Version | `0.2.1` |
 | Tested up to | `7.1` |
 | Requires PHP | `7.4` |
 | License | GPLv2 or later |
-| Zip | 52,983 bytes |
-| SHA-256 | `08dd0b86399ca8be4eab09a2a4f916574a0ea3447d4d3022dcf0d8b4b62ec74b` |
+| Zip | 53,577 bytes |
+| SHA-256 | `dc2f8db7350abf1c1714a50da6a1db2a8d793c1724aaf76bf2ddb0cde7361639` |
 | Plugin Check | No errors |
 | Readme validator | No warnings; three notes (Contributors, screenshots, donate link) |
 
@@ -44,7 +44,7 @@ The form does **not** ask for a plugin name or description. WordPress reads both
    - The plugin has no artificial limits on included functionality.
    - You understand non-compliant submissions can be rejected.
    - You understand hosting depends on continued compliance.
-4. Upload `dist/mdgate-0.2.0.zip`.
+4. Upload `dist/md-for-agents-0.2.1.zip`.
 5. Optional **Additional Information**:
 
    > Plugin Check reports no errors. The readme validator reports notes only. The plugin has no external services.
@@ -55,33 +55,33 @@ Only one plugin can be in the review queue at a time.
 
 ## After upload
 
-- You receive an email titled **Successful Plugin Submission - mdgate**.
-- The assigned slug should be `mdgate`. If it differs, use the one-time **change** link on the submission page before review starts. After approval, the slug cannot change.
+- You receive an email titled **Successful Plugin Submission - .md for Agents**.
+- The assigned slug should be `md-for-agents`. If it differs, use the one-time **change** link on the submission page before review starts. After approval, the slug cannot change.
 - The first review can take 1 to 4 weeks. The Add page targets 5 business days; the FAQ and planning guide allow up to 14 business days or four weeks.
-- If the team finds issues, you receive **`[WordPress Plugin Directory] Review in Progress: mdgate`**. Reply from that email thread with fixes or an updated zip. Do not start a new thread.
+- If the team finds issues, you receive **`[WordPress Plugin Directory] Review in Progress: .md for Agents`**. Reply from that email thread with fixes or an updated zip. Do not start a new thread.
 - Unresolved reviews are rejected after three months. You can resubmit later.
 
 ## After approval
 
-You receive **mdgate has been approved!** with the SVN URL and public URL. Commit access is granted within about one hour.
+You receive **.md for Agents has been approved!** with the SVN URL and public URL. Commit access is granted within about one hour.
 
-Set the SVN password at https://profiles.wordpress.org/me/profile/edit/group/3/?screen=svn-password.
+Set the SVN password at https://profiles.wordpress.org/me/profile/edit/group/3/?screen=svn-password. Your SVN username is your WordPress.org username and is case-sensitive.
 
 Run these commands in PowerShell from the repository parent folder. Replace the source path if your copy lives elsewhere.
 
 ```powershell
-svn co https://plugins.svn.wordpress.org/mdgate mdgate-svn
-Set-Location mdgate-svn
+svn co https://plugins.svn.wordpress.org/md-for-agents md-for-agents-svn
+Set-Location md-for-agents-svn
 
 $src = "C:\Users\haris\Documents\Default Project\mdgate"
-Copy-Item "$src\mdgate.php","$src\uninstall.php","$src\readme.txt","$src\LICENSE","$src\index.php" .\trunk
+Copy-Item "$src\md-for-agents.php","$src\uninstall.php","$src\readme.txt","$src\LICENSE","$src\index.php" .\trunk
 Copy-Item "$src\includes","$src\admin","$src\assets","$src\languages" .\trunk -Recurse
 
 svn add --force trunk
 svn status
-svn ci -m "Add mdgate 0.2.0"
-svn cp trunk tags/0.2.0
-svn ci -m "Tag mdgate 0.2.0"
+svn ci -m "Add .md for Agents 0.2.1"
+svn cp trunk tags/0.2.1
+svn ci -m "Tag .md for Agents 0.2.1"
 ```
 
 The plugin goes live as soon as you commit to SVN. Do not commit until you are ready.
@@ -94,7 +94,7 @@ If you add directory art, put it in the top-level `assets/` folder, not in `trun
 if (-not (Test-Path .\assets)) { svn mkdir assets }
 Copy-Item "C:\path\to\art\*" .\assets
 svn add --force assets
-svn ci -m "Add mdgate directory assets"
+svn ci -m "Add .md for Agents directory assets"
 ```
 
 ## Optional before submission
@@ -107,7 +107,7 @@ svn ci -m "Add mdgate directory assets"
 
 - Plugin URI: https://rankonaisearch.com/
 - Author URI: https://rankonaisearch.com/
-- GitHub: https://github.com/harisleadgen/mdgate
-- Release: https://github.com/harisleadgen/mdgate/releases/tag/v0.2.0
+- GitHub: https://github.com/harisleadgen/md-for-agents
+- Release: https://github.com/harisleadgen/md-for-agents/releases/tag/v0.2.1
 
 The “Visit plugin site” link comes from the `Plugin URI` header. It now points to your homepage.

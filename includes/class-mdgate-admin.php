@@ -72,10 +72,10 @@ class MDGATE_Admin {
 	 */
 	public function menu() {
 		add_menu_page(
-			'mdgate',
-			'mdgate',
+			'.md for Agents',
+			'.md for Agents',
 			'manage_options',
-			'mdgate',
+			'md-for-agents',
 			array( $this, 'render' ),
 			'dashicons-editor-code',
 			80
@@ -89,7 +89,7 @@ class MDGATE_Admin {
 	 */
 	public function register_settings() {
 		register_setting(
-			'mdgate',
+			'md-for-agents',
 			MDGATE_Settings::OPTION,
 			array(
 				'type'              => 'array',
@@ -106,7 +106,7 @@ class MDGATE_Admin {
 	 * @return void
 	 */
 	public function enqueue( $hook ) {
-		if ( 'toplevel_page_mdgate' !== $hook ) {
+		if ( 'toplevel_page_md-for-agents' !== $hook ) {
 			return;
 		}
 
@@ -128,33 +128,33 @@ class MDGATE_Admin {
 		$tab = in_array( $tab, array( 'overview', 'settings', 'analytics', 'tools' ), true ) ? $tab : 'overview';
 
 		if ( isset( $_GET['mdgate_notice'] ) && is_string( $_GET['mdgate_notice'] ) && 'flushed' === sanitize_key( wp_unslash( $_GET['mdgate_notice'] ) ) ) {
-			add_settings_error( 'mdgate', 'mdgate_flushed', __( 'Markdown cache cleared.', 'mdgate' ), 'success' );
+			add_settings_error( 'md-for-agents', 'mdgate_flushed', __( 'Markdown cache cleared.', 'md-for-agents' ), 'success' );
 		}
 
 		if ( isset( $_GET['settings-updated'] ) ) {
-			add_settings_error( 'mdgate', 'mdgate_updated', __( 'Settings saved.', 'mdgate' ), 'success' );
+			add_settings_error( 'md-for-agents', 'mdgate_updated', __( 'Settings saved.', 'md-for-agents' ), 'success' );
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		$admin = $this;
 
 		echo '<div class="wrap mdgate-wrap">';
-		echo '<h1>mdgate</h1>';
-		echo '<p class="mdgate-tagline">' . esc_html__( 'Agent-ready Markdown for your WordPress content.', 'mdgate' ) . '</p>';
+		echo '<h1>.md for Agents</h1>';
+		echo '<p class="mdgate-tagline">' . esc_html__( 'Agent-ready Markdown for your WordPress content.', 'md-for-agents' ) . '</p>';
 
-		settings_errors( 'mdgate' );
+		settings_errors( 'md-for-agents' );
 
 		echo '<nav class="nav-tab-wrapper mdgate-tabs">';
 		$tabs = array(
-			'overview'  => __( 'Overview', 'mdgate' ),
-			'settings'  => __( 'Settings', 'mdgate' ),
-			'analytics' => __( 'Analytics', 'mdgate' ),
-			'tools'     => __( 'Tools', 'mdgate' ),
+			'overview'  => __( 'Overview', 'md-for-agents' ),
+			'settings'  => __( 'Settings', 'md-for-agents' ),
+			'analytics' => __( 'Analytics', 'md-for-agents' ),
+			'tools'     => __( 'Tools', 'md-for-agents' ),
 		);
 		foreach ( $tabs as $slug => $label ) {
 			$url = add_query_arg(
 				array(
-					'page' => 'mdgate',
+					'page' => 'md-for-agents',
 					'tab'  => $slug,
 				),
 				admin_url( 'admin.php' )
@@ -184,7 +184,7 @@ class MDGATE_Admin {
 	 */
 	public function flush() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You are not allowed to do that.', 'mdgate' ) );
+			wp_die( esc_html__( 'You are not allowed to do that.', 'md-for-agents' ) );
 		}
 
 		check_admin_referer( 'mdgate_flush' );
@@ -195,7 +195,7 @@ class MDGATE_Admin {
 		wp_safe_redirect(
 			add_query_arg(
 				array(
-					'page'          => 'mdgate',
+					'page'          => 'md-for-agents',
 					'tab'           => 'tools',
 					'mdgate_notice' => 'flushed',
 				),
@@ -215,12 +215,12 @@ class MDGATE_Admin {
 			return;
 		}
 
-		$content  = '<p>' . esc_html__( 'mdgate stores aggregated request analytics in a custom database table: the page URL, user agent, conversion outcome, content-limit flags, request count, and estimated input and output tokens.', 'mdgate' ) . '</p>';
-		$content .= '<p>' . esc_html__( 'It does not store IP addresses, cookies, page content, or credentials. The default retention is 90 days and can be changed in settings.', 'mdgate' ) . '</p>';
-		$content .= '<p>' . esc_html__( 'The public search endpoint caches query results for one hour. A rate limiter stores a salted hash of the visitor IP address for one minute.', 'mdgate' ) . '</p>';
-		$content .= '<p>' . esc_html__( 'No data is sent to third parties.', 'mdgate' ) . '</p>';
+		$content  = '<p>' . esc_html__( '.md for Agents stores aggregated request analytics in a custom database table: the page URL, user agent, conversion outcome, content-limit flags, request count, and estimated input and output tokens.', 'md-for-agents' ) . '</p>';
+		$content .= '<p>' . esc_html__( 'It does not store IP addresses, cookies, page content, or credentials. The default retention is 90 days and can be changed in settings.', 'md-for-agents' ) . '</p>';
+		$content .= '<p>' . esc_html__( 'The public search endpoint caches query results for one hour. A rate limiter stores a salted hash of the visitor IP address for one minute.', 'md-for-agents' ) . '</p>';
+		$content .= '<p>' . esc_html__( 'No data is sent to third parties.', 'md-for-agents' ) . '</p>';
 
-		wp_add_privacy_policy_content( 'mdgate', wp_kses_post( $content ) );
+		wp_add_privacy_policy_content( '.md for Agents', wp_kses_post( $content ) );
 	}
 
 	/**
@@ -231,8 +231,8 @@ class MDGATE_Admin {
 	public function meta_box() {
 		foreach ( MDGATE_Settings::enabled_post_types() as $type ) {
 			add_meta_box(
-				'mdgate',
-				'mdgate',
+				'md-for-agents',
+				'md-for-agents',
 				array( $this, 'render_meta_box' ),
 				$type,
 				'side',
@@ -255,10 +255,10 @@ class MDGATE_Admin {
 		<p>
 			<label>
 				<input type="checkbox" name="mdgate_disabled" value="1" <?php checked( $disabled, '1' ); ?> />
-				<?php esc_html_e( 'Disable Markdown for this content', 'mdgate' ); ?>
+				<?php esc_html_e( 'Disable Markdown for this content', 'md-for-agents' ); ?>
 			</label>
 		</p>
-		<p class="description"><?php esc_html_e( 'The normal HTML page stays available.', 'mdgate' ); ?></p>
+		<p class="description"><?php esc_html_e( 'The normal HTML page stays available.', 'md-for-agents' ); ?></p>
 		<?php
 	}
 

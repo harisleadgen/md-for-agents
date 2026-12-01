@@ -84,7 +84,7 @@ class MDGATE_Renderer {
 			'headers'     => array(
 				'Accept'          => 'text/html,application/xhtml+xml',
 				'X-Mdgate-Render' => '1',
-				'User-Agent'      => 'mdgate/' . MDGATE_VERSION . '; ' . home_url( '/' ),
+				'User-Agent'      => 'md-for-agents/' . MDGATE_VERSION . '; ' . home_url( '/' ),
 			),
 		);
 

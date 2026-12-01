@@ -10,12 +10,12 @@
 			"step": "installPlugin",
 			"pluginZipFile": {
 				"resource": "bundled",
-				"path": "mdgate.zip"
+				"path": "md-for-agents.zip"
 			}
 		},
 		{
 			"step": "activatePlugin",
-			"pluginPath": "mdgate/mdgate.php"
+			"pluginPath": "md-for-agents/md-for-agents.php"
 		},
 		{
 			"step": "runPHP",

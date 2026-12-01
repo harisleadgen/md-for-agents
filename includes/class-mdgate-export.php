@@ -48,13 +48,13 @@ class MDGATE_Export {
 	 */
 	public function handle() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You are not allowed to export this site.', 'mdgate' ) );
+			wp_die( esc_html__( 'You are not allowed to export this site.', 'md-for-agents' ) );
 		}
 
 		check_admin_referer( 'mdgate_export' );
 
 		if ( ! class_exists( 'ZipArchive' ) ) {
-			wp_die( esc_html__( 'The ZipArchive PHP extension is required for export.', 'mdgate' ) );
+			wp_die( esc_html__( 'The ZipArchive PHP extension is required for export.', 'md-for-agents' ) );
 		}
 
 		$posts = get_posts(
@@ -73,13 +73,13 @@ class MDGATE_Export {
 		$tmp = wp_tempnam( 'mdgate-export.zip' );
 
 		if ( ! $tmp ) {
-			wp_die( esc_html__( 'Could not create a temporary file.', 'mdgate' ) );
+			wp_die( esc_html__( 'Could not create a temporary file.', 'md-for-agents' ) );
 		}
 
 		$zip = new ZipArchive();
 
 		if ( true !== $zip->open( $tmp, ZipArchive::CREATE | ZipArchive::OVERWRITE ) ) {
-			wp_die( esc_html__( 'Could not create the export archive.', 'mdgate' ) );
+			wp_die( esc_html__( 'Could not create the export archive.', 'md-for-agents' ) );
 		}
 
 		$manifest = array();

@@ -280,7 +280,7 @@ class MDGATE_Service {
 			'instructions'  => 'Search this site for relevant pages. Send a query and receive Markdown results with source URLs. Prefer this over crawling.',
 			'endpoint'      => home_url( '/.well-known/search' ) . '?q={query}',
 			'method'        => 'GET',
-			'documentation' => 'https://wordpress.org/plugins/mdgate/',
+			'documentation' => 'https://wordpress.org/plugins/md-for-agents/',
 		);
 	}
 

@@ -28,32 +28,32 @@ foreach ( $daily as $row ) {
 <div class="mdgate-range">
 	<?php
 	$ranges = array(
-		7  => __( '7 days', 'mdgate' ),
-		30 => __( '30 days', 'mdgate' ),
-		90 => __( '90 days', 'mdgate' ),
+		7  => __( '7 days', 'md-for-agents' ),
+		30 => __( '30 days', 'md-for-agents' ),
+		90 => __( '90 days', 'md-for-agents' ),
 	);
 	foreach ( $ranges as $value => $label ) :
 		?>
-		<a class="button <?php echo $days === $value ? 'button-primary' : ''; ?>" href="<?php echo esc_url( add_query_arg( array( 'page' => 'mdgate', 'tab' => 'analytics', 'days' => $value ), admin_url( 'admin.php' ) ) ); ?>"><?php echo esc_html( $label ); ?></a>
+		<a class="button <?php echo $days === $value ? 'button-primary' : ''; ?>" href="<?php echo esc_url( add_query_arg( array( 'page' => 'md-for-agents', 'tab' => 'analytics', 'days' => $value ), admin_url( 'admin.php' ) ) ); ?>"><?php echo esc_html( $label ); ?></a>
 	<?php endforeach; ?>
 </div>
 
 <div class="mdgate-metrics mdgate-metrics-wide">
 	<div class="mdgate-metric">
 		<span class="mdgate-metric-value"><?php echo esc_html( number_format_i18n( $summary['requests'] ) ); ?></span>
-		<span class="mdgate-metric-label"><?php esc_html_e( 'Markdown requests', 'mdgate' ); ?></span>
+		<span class="mdgate-metric-label"><?php esc_html_e( 'Markdown requests', 'md-for-agents' ); ?></span>
 	</div>
 	<div class="mdgate-metric">
 		<span class="mdgate-metric-value"><?php echo esc_html( number_format_i18n( $summary['full_rate'], 1 ) . '%' ); ?></span>
-		<span class="mdgate-metric-label"><?php esc_html_e( 'Full conversions', 'mdgate' ); ?></span>
+		<span class="mdgate-metric-label"><?php esc_html_e( 'Full conversions', 'md-for-agents' ); ?></span>
 	</div>
 	<div class="mdgate-metric">
 		<span class="mdgate-metric-value"><?php echo esc_html( number_format_i18n( $summary['reduction'], 1 ) . '%' ); ?></span>
-		<span class="mdgate-metric-label"><?php esc_html_e( 'Token reduction', 'mdgate' ); ?></span>
+		<span class="mdgate-metric-label"><?php esc_html_e( 'Token reduction', 'md-for-agents' ); ?></span>
 	</div>
 	<div class="mdgate-metric">
 		<span class="mdgate-metric-value"><?php echo esc_html( number_format_i18n( $summary['saved_tokens'] ) ); ?></span>
-		<span class="mdgate-metric-label"><?php esc_html_e( 'Estimated tokens saved', 'mdgate' ); ?></span>
+		<span class="mdgate-metric-label"><?php esc_html_e( 'Estimated tokens saved', 'md-for-agents' ); ?></span>
 	</div>
 </div>
 
@@ -61,7 +61,7 @@ foreach ( $daily as $row ) {
 	<?php
 	printf(
 		/* translators: 1: input tokens, 2: output tokens */
-		esc_html__( 'Input tokens: %1$s. Output tokens: %2$s. Estimates use bytes divided by four.', 'mdgate' ),
+		esc_html__( 'Input tokens: %1$s. Output tokens: %2$s. Estimates use bytes divided by four.', 'md-for-agents' ),
 		esc_html( number_format_i18n( $summary['input_tokens'] ) ),
 		esc_html( number_format_i18n( $summary['output_tokens'] ) )
 	);
@@ -69,10 +69,10 @@ foreach ( $daily as $row ) {
 </p>
 
 <div class="mdgate-card">
-	<h2><?php esc_html_e( 'Requests over time', 'mdgate' ); ?></h2>
+	<h2><?php esc_html_e( 'Requests over time', 'md-for-agents' ); ?></h2>
 
 	<?php if ( ! $daily ) : ?>
-		<p class="description"><?php esc_html_e( 'No Markdown requests recorded yet.', 'mdgate' ); ?></p>
+		<p class="description"><?php esc_html_e( 'No Markdown requests recorded yet.', 'md-for-agents' ); ?></p>
 	<?php else : ?>
 		<table class="mdgate-bars">
 			<?php foreach ( $daily as $row ) : ?>
@@ -91,12 +91,12 @@ foreach ( $daily as $row ) {
 
 <div class="mdgate-grid">
 	<div class="mdgate-card">
-		<h2><?php esc_html_e( 'Top pages', 'mdgate' ); ?></h2>
+		<h2><?php esc_html_e( 'Top pages', 'md-for-agents' ); ?></h2>
 		<?php if ( ! $pages ) : ?>
-			<p class="description"><?php esc_html_e( 'Nothing yet.', 'mdgate' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Nothing yet.', 'md-for-agents' ); ?></p>
 		<?php else : ?>
 			<table class="widefat striped">
-				<thead><tr><th><?php esc_html_e( 'Page', 'mdgate' ); ?></th><th><?php esc_html_e( 'Requests', 'mdgate' ); ?></th></tr></thead>
+				<thead><tr><th><?php esc_html_e( 'Page', 'md-for-agents' ); ?></th><th><?php esc_html_e( 'Requests', 'md-for-agents' ); ?></th></tr></thead>
 				<tbody>
 					<?php foreach ( $pages as $row ) : ?>
 						<tr>
@@ -110,16 +110,16 @@ foreach ( $daily as $row ) {
 	</div>
 
 	<div class="mdgate-card">
-		<h2><?php esc_html_e( 'Top agents', 'mdgate' ); ?></h2>
+		<h2><?php esc_html_e( 'Top agents', 'md-for-agents' ); ?></h2>
 		<?php if ( ! $agents ) : ?>
-			<p class="description"><?php esc_html_e( 'Nothing yet.', 'mdgate' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Nothing yet.', 'md-for-agents' ); ?></p>
 		<?php else : ?>
 			<table class="widefat striped">
-				<thead><tr><th><?php esc_html_e( 'User agent', 'mdgate' ); ?></th><th><?php esc_html_e( 'Requests', 'mdgate' ); ?></th></tr></thead>
+				<thead><tr><th><?php esc_html_e( 'User agent', 'md-for-agents' ); ?></th><th><?php esc_html_e( 'Requests', 'md-for-agents' ); ?></th></tr></thead>
 				<tbody>
 					<?php foreach ( $agents as $row ) : ?>
 						<tr>
-							<td><?php echo esc_html( '' !== $row['user_agent'] ? wp_trim_words( $row['user_agent'], 12, '…' ) : __( 'Unknown', 'mdgate' ) ); ?></td>
+							<td><?php echo esc_html( '' !== $row['user_agent'] ? wp_trim_words( $row['user_agent'], 12, '…' ) : __( 'Unknown', 'md-for-agents' ) ); ?></td>
 							<td><?php echo esc_html( number_format_i18n( $row['requests'] ) ); ?></td>
 						</tr>
 					<?php endforeach; ?>
@@ -130,12 +130,12 @@ foreach ( $daily as $row ) {
 </div>
 
 <div class="mdgate-card">
-	<h2><?php esc_html_e( 'Outcomes', 'mdgate' ); ?></h2>
+	<h2><?php esc_html_e( 'Outcomes', 'md-for-agents' ); ?></h2>
 	<?php if ( ! $outcomes ) : ?>
-		<p class="description"><?php esc_html_e( 'Nothing yet.', 'mdgate' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Nothing yet.', 'md-for-agents' ); ?></p>
 	<?php else : ?>
 		<table class="widefat striped">
-			<thead><tr><th><?php esc_html_e( 'Outcome', 'mdgate' ); ?></th><th><?php esc_html_e( 'Requests', 'mdgate' ); ?></th></tr></thead>
+			<thead><tr><th><?php esc_html_e( 'Outcome', 'md-for-agents' ); ?></th><th><?php esc_html_e( 'Requests', 'md-for-agents' ); ?></th></tr></thead>
 			<tbody>
 				<?php foreach ( $outcomes as $row ) : ?>
 					<tr>
@@ -146,6 +146,6 @@ foreach ( $daily as $row ) {
 			</tbody>
 		</table>
 	<?php endif; ?>
-	<p class="description"><?php esc_html_e( 'Full: no content limits. Partial: truncated or omitted metadata. Completed unknown: direct content fallback. Error: conversion failed.', 'mdgate' ); ?></p>
+	<p class="description"><?php esc_html_e( 'Full: no content limits. Partial: truncated or omitted metadata. Completed unknown: direct content fallback. Error: conversion failed.', 'md-for-agents' ); ?></p>
 </div>
 <?php // phpcs:enable WordPress.Security.NonceVerification.Recommended, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound ?>

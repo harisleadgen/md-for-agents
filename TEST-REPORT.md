@@ -1,13 +1,13 @@
-# mdgate 0.2.0: test report
+# .md for Agents 0.2.1: test report
 
 **Date:** 1 December 2026
-**Build:** `dist/mdgate-0.2.0.zip` (52,983 bytes; SHA-256 `08dd0b86399ca8be4eab09a2a4f916574a0ea3447d4d3022dcf0d8b4b62ec74b`; plugin name `mdgate`; slug `mdgate`)
+**Build:** `dist/md-for-agents-0.2.1.zip` (53,577 bytes; SHA-256 `dc2f8db7350abf1c1714a50da6a1db2a8d793c1724aaf76bf2ddb0cde7361639`; plugin name `.md for Agents`; slug `md-for-agents`)
 **Verdict:** PASS for staging and user acceptance. Plugin Check clean. Version matrix green.
 
 
 ## 1. Summary
 
-The plugin was installed on a real LocalWP site, updated from 0.1.0 to 0.2.0, and tested end to end. A separate WordPress Playground matrix covered PHP 7.4 through 8.4 and WordPress 6.4 through the latest release.
+The plugin was installed on a real LocalWP site, updated from 0.1.0 to 0.2.1, and tested end to end. A separate WordPress Playground matrix covered PHP 7.4 through 8.4 and WordPress 6.4 through the latest release.
 
 The LocalWP run exposed several real bugs that are now fixed:
 
@@ -32,7 +32,7 @@ The LocalWP run exposed several real bugs that are now fixed:
 | Playground | 6.6 | 8.0 | SQLite | Playground |
 | Playground | 6.7 | 8.1 | SQLite | Playground |
 | Playground | latest | 8.4 | SQLite | Playground |
-| CLI lint/tests | — | 7.4.33 and 8.4.28 | — | Standalone |
+| CLI lint/tests | — | 7.4.33, 8.2.29, and 8.4.28 | — | Standalone |
 
 Minimum supported stack: **WordPress 6.4 / PHP 7.4**. Tested clean.
 
@@ -46,7 +46,7 @@ Minimum supported stack: **WordPress 6.4 / PHP 7.4**. Tested clean.
 | 8.1 | 6.7 | 200 text/markdown | 200 text/markdown | 200 text/markdown |
 | 8.4 | latest | 200 text/markdown | 200 text/markdown | 200 text/markdown |
 
-All four combos booted, installed the plugin from the zip, and served Markdown. The matrix was rerun against the final 52,983-byte zip after the compliance fixes; all four returned 200 for home, post query, and search.
+All four combos booted, installed the plugin from the zip, and served Markdown. The matrix was rerun against the final 53,577-byte 0.2.1 zip after the rename and compliance fixes; all four returned 200 for home, post query, and search.
 
 
 ## 4. Endpoint results
@@ -73,7 +73,7 @@ All four combos booted, installed the plugin from the zip, and served Markdown. 
 | `/llms-full.txt` enabled | 200 `text/plain` |
 | Master switch off | `.md`, `/llms.txt`, `/llms-full.txt`, and search return 404 |
 | Excluded path prefix | Post missing from search, home listing, `llms.txt`, and export |
-| `agent:documentation` | `https://wordpress.org/plugins/mdgate/` in HTML and front matter |
+| `agent:documentation` | `https://wordpress.org/plugins/md-for-agents/` in HTML and front matter |
 | `X-Content-Type-Options` | `nosniff` on Markdown, search, and `llms.txt` responses |
 | Draft / private / password / noindex / opt-out | No Markdown; 404 or safe HTML |
 | Unknown `.md` URL | 404 `text/plain` |
@@ -167,7 +167,7 @@ PHP 7.4.33, 8.2.29, and 8.4.28 lint clean. `tests/run.php`: **26 tests, 0 failur
 
 ## 9. LocalWP site state
 
-- `mdgate 0.2.0` is active.
+- `.md for Agents 0.2.1` is active.
 - Only the default content remains: Hello World, Sample Page, Privacy Policy.
 - Test plugins (Yoast SEO, Plugin Check) were removed.
 - Test custom post type and test posts were removed.
@@ -207,7 +207,7 @@ curl -i "https://site.example/.well-known/search?q=hello"
 curl -i https://site.example/llms.txt
 
 # Plugin Check (installed plugin)
-wp plugin check mdgate
+wp plugin check md-for-agents
 
 # Build
 powershell -ExecutionPolicy Bypass -File build/package.ps1

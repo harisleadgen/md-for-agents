@@ -1,8 +1,8 @@
-# mdgate
+# .md for Agents
 
 Agent-ready Markdown for your site.
 
-mdgate serves clean Markdown to AI agents while leaving the normal HTML site untouched. It adds `.md` URLs, `Accept: text/markdown` negotiation, YAML front matter, JSON-LD, agent search, `llms.txt`, analytics, and a downloadable Markdown corpus.
+The .md for Agents plugin serves clean Markdown to AI agents while leaving the normal HTML site untouched. It adds `.md` URLs, `Accept: text/markdown` negotiation, YAML front matter, JSON-LD, agent search, `llms.txt`, analytics, and a downloadable Markdown corpus.
 
 ## Requirements
 
@@ -12,9 +12,9 @@ mdgate serves clean Markdown to AI agents while leaving the normal HTML site unt
 
 ## Install
 
-1. Copy this folder to `wp-content/plugins/mdgate`, or build and upload the zip.
-2. Activate **mdgate** in Plugins.
-3. Open **mdgate** in the admin menu.
+1. Copy this folder to `wp-content/plugins/md-for-agents`, or build and upload the zip.
+2. Activate **.md for Agents** in Plugins.
+3. Open **.md for Agents** in the admin menu.
 4. Test a public post:
 
 ```bash
@@ -38,7 +38,7 @@ curl -i https://example.com/llms.txt
 ## Architecture
 
 ```text
-mdgate.php                  bootstrap and plugin header
+md-for-agents.php           bootstrap and plugin header
 includes/
   class-mdgate-settings.php   options and sanitisation
   class-mdgate-converter.php  HTML -> Markdown (DOMDocument only)
@@ -81,7 +81,7 @@ find . -name '*.php' -print0 | xargs -0 -n1 php -l
 powershell -ExecutionPolicy Bypass -File build/package.ps1
 ```
 
-The zip is written to `dist/mdgate-<version>.zip`. The build script:
+The zip is written to `dist/md-for-agents-<version>.zip`. The build script:
 
 - copies only runtime files,
 - runs the brand gate on the staged plugin,
@@ -92,7 +92,7 @@ The zip is written to `dist/mdgate-<version>.zip`. The build script:
 - Add `Contributors:` with your WordPress.org username to `readme.txt` if you want contributor credit.
 - Keep `Stable tag` in `readme.txt` in sync with the plugin version.
 - Add icons, banners and screenshots to the top-level SVN `assets/` folder (not the zip).
-- Run `build/package.ps1` and upload `dist/mdgate-<version>.zip` to the plugin review queue.
+- Run `build/package.ps1` and upload `dist/md-for-agents-<version>.zip` to the plugin review queue.
 - The `build/playground.json` blueprint is for local testing only and is not shipped.
 
 ## Design notes
