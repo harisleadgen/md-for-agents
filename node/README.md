@@ -26,7 +26,7 @@ It works with any Node HTTP server. Express and Connect can use the handler dire
 Install the release tarball until the npm listing is live:
 
 ```bash
-npm install https://github.com/harisleadgen/md-for-agents/releases/download/node-v0.1.0/harisgg88-md-for-agents-0.1.0.tgz
+npm install https://github.com/harisleadgen/md-for-agents/releases/download/v0.2.1/harisgg88-md-for-agents-0.1.0.tgz
 ```
 
 Once the npm listing is live:
