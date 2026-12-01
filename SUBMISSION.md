@@ -1,67 +1,70 @@
 # Submit mdgate to WordPress.org
 
-**Status:** Ready to upload. The only remaining step is your WordPress.org login.
+**Status:** Ready to upload. Two account steps remain: enable 2FA and log in.
 
 GitHub release with the same zip: https://github.com/harisleadgen/mdgate/releases/tag/v0.2.0
 
 ## What you need
 
-- A WordPress.org account. Register at https://login.wordpress.org/register.
-- The plugin zip: `dist/mdgate-0.2.0.zip`.
-- A browser session logged in to WordPress.org.
+- A WordPress.org account with a valid, regularly checked email. Register at https://login.wordpress.org/register.
+- Whitelist `plugins@wordpress.org` in your email client.
+- **2FA enabled** at https://profiles.wordpress.org/me/profile/security. The upload handler can block accounts that must use 2FA but have not enabled it.
+- The plugin zip: `dist/mdgate-0.2.0.zip` (52,306 bytes).
+- A browser logged in to WordPress.org.
 
-The submission form requires your account. The plugin review team links the plugin to the account that submits it.
+Use the account that should own the plugin. The submitting account gets commit access after approval. If you use the wrong account, reply to the submission email immediately; do not resubmit.
 
-## Before you submit
-
-The package is ready:
+## Before you upload
 
 | Item | Value |
 |---|---|
 | Plugin name | `mdgate` |
-| Slug | `mdgate` (available) |
+| Expected slug | `mdgate` (available) |
 | Version | `0.2.0` |
 | Tested up to | `7.1` |
 | Requires PHP | `7.4` |
 | License | GPLv2 or later |
 | Zip | 52,306 bytes |
 | Plugin Check | No errors |
-| Readme validator | No warnings |
+| Readme validator | No warnings; three optional notes |
 
-The plugin name produces `https://wordpress.org/plugins/mdgate`. You cannot rename the slug after approval.
+The form does **not** ask for a plugin name or description. WordPress reads both from the zip: `Plugin Name:` and `readme.txt`.
 
-Readme validator result: notes only. Contributors, screenshots, and a donate link are optional.
-
-## Submit
+## Upload
 
 1. Log in at https://login.wordpress.org/?redirect_to=https%3A%2F%2Fwordpress.org%2Fplugins%2Fdevelopers%2Fadd%2F.
 2. Open https://wordpress.org/plugins/developers/add/.
-3. Enter the plugin name: `mdgate`.
-4. Paste this description:
+3. Tick every acknowledgement:
+   - You read the FAQ.
+   - The plugin complies with all Plugin Directory Guidelines.
+   - You tested the plugin with Plugin Check and resolved every issue, except false positives.
+   - The name is not confusingly similar to an existing plugin, project, organisation, or trademark.
+   - You own the plugin or have permission to upload it.
+   - The plugin has no artificial limits on included functionality.
+   - You understand non-compliant submissions can be rejected.
+   - You understand hosting depends on continued compliance.
+4. Upload `dist/mdgate-0.2.0.zip`.
+5. Optional **Additional Information**:
 
-   > Serve clean Markdown to AI agents at .md URLs, with agent search, llms.txt, analytics and export.
+   > Plugin Check reports no errors. The readme validator reports notes only. The plugin has no external services.
 
-5. Upload `dist/mdgate-0.2.0.zip`.
-6. Confirm that you have read the guidelines.
-7. Submit the form.
+6. Click **Upload**.
 
-The review takes 1 to 10 days. The team aims to review new plugins within 5 business days.
+Only one plugin can be in the review queue at a time.
 
-## If the review team asks for changes
+## After upload
 
-- Reply from the original review email. Do not start a new thread.
-- Update the zip on the submission page.
-- Run Plugin Check and the readme validator again before you reply.
+- You receive an email titled **Successful Plugin Submission - mdgate**.
+- The assigned slug should be `mdgate`. If it differs, use the one-time **change** link on the submission page before review starts. After approval, the slug cannot change.
+- The first review can take 1 to 4 weeks. The Add page targets 5 business days; the FAQ and planning guide allow up to 14 business days or four weeks.
+- If the team finds issues, you receive **`[WordPress Plugin Directory] Review in Progress: mdgate`**. Reply from that email thread with fixes or an updated zip. Do not start a new thread.
+- Unresolved reviews are rejected after three months. You can resubmit later.
 
 ## After approval
 
-You will receive access to the Subversion repository:
+You receive **mdgate has been approved!** with the SVN URL and public URL. Commit access is granted within about one hour.
 
-```text
-https://plugins.svn.wordpress.org/mdgate
-```
-
-Upload the runtime files to the repository root:
+Set the SVN password at https://profiles.wordpress.org/me/profile/edit/group/3/?screen=svn-password.
 
 ```bash
 svn co https://plugins.svn.wordpress.org/mdgate mdgate-svn
@@ -73,26 +76,21 @@ svn cp trunk tags/0.2.0
 svn ci -m "Tag mdgate 0.2.0"
 ```
 
+The plugin goes live as soon as you commit to SVN. Do not commit until you are ready.
+
 Keep the main plugin file and `readme.txt` at the root of `trunk/`. Do not put them in a subfolder.
-
-Add the plugin icon, banner, and screenshots to the top-level `assets/` folder in SVN, not to the zip:
-
-- `icon-128x128.png`
-- `icon-256x256.png`
-- `banner-772x250.png`
-- `banner-1544x500.png`
-- `screenshot-1.png` and matching captions in `readme.txt`
 
 ## Optional before submission
 
-- Add your WordPress.org username to `Contributors:` in `readme.txt` if you want contributor credit. The submitting account is linked automatically.
-- Add screenshots and a banner. The readme validator reports these as notes, not warnings.
+- Add your WordPress.org username to `Contributors:` in `readme.txt` for contributor credit. The submitting account is linked automatically.
+- Add a `== Screenshots ==` section and put screenshots in the top-level SVN `assets/` folder after approval.
 - Add a donate link if you want one.
 
-## Current plugin links
+## Current links
 
 - Plugin URI: https://rankonaisearch.com/
 - Author URI: https://rankonaisearch.com/
-- Search documentation: https://wordpress.org/plugins/mdgate/
+- GitHub: https://github.com/harisleadgen/mdgate
+- Release: https://github.com/harisleadgen/mdgate/releases/tag/v0.2.0
 
-The “Visit plugin site” link on the directory page comes from the `Plugin URI` header. It now points to your homepage.
+The “Visit plugin site” link comes from the `Plugin URI` header. It now points to your homepage.
