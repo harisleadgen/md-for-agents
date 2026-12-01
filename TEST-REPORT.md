@@ -20,6 +20,7 @@ The LocalWP run exposed several real bugs that are now fixed:
 - Custom post type search failed because the search endpoint ran before CPT registration.
 - Plugin Check found BOMs, `parse_url`, a restricted word in the plugin name, nonce warnings, and mixed line endings.
 - A final compliance pass removed the public commercial documentation link, made the master switch apply to search and `llms.txt`, applied path exclusions to every public surface, capped the search body, and added `nosniff` headers.
+- The plugin was renamed to .md for Agents 0.2.1 with slug and text domain `md-for-agents`; the version bump flushes cached Markdown.
 
 
 ## 2. Environments tested
