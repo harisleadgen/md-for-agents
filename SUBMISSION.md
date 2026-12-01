@@ -25,6 +25,7 @@ Use the account that should own the plugin. The submitting account gets commit a
 | Requires PHP | `7.4` |
 | License | GPLv2 or later |
 | Zip | 52,983 bytes |
+| SHA-256 | `08dd0b86399ca8be4eab09a2a4f916574a0ea3447d4d3022dcf0d8b4b62ec74b` |
 | Plugin Check | No errors |
 | Readme validator | No warnings; three notes (Contributors, screenshots, donate link) |
 

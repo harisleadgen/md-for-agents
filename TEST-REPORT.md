@@ -1,7 +1,7 @@
 # mdgate 0.2.0: test report
 
 **Date:** 1 December 2026
-**Build:** `dist/mdgate-0.2.0.zip` (52,983 bytes; plugin name `mdgate`; slug `mdgate`)
+**Build:** `dist/mdgate-0.2.0.zip` (52,983 bytes; SHA-256 `08dd0b86399ca8be4eab09a2a4f916574a0ea3447d4d3022dcf0d8b4b62ec74b`; plugin name `mdgate`; slug `mdgate`)
 **Verdict:** PASS for staging and user acceptance. Plugin Check clean. Version matrix green.
 
 
@@ -46,7 +46,7 @@ Minimum supported stack: **WordPress 6.4 / PHP 7.4**. Tested clean.
 | 8.1 | 6.7 | 200 text/markdown | 200 text/markdown | 200 text/markdown |
 | 8.4 | latest | 200 text/markdown | 200 text/markdown | 200 text/markdown |
 
-All four combos booted, installed the plugin from the zip, and served Markdown.
+All four combos booted, installed the plugin from the zip, and served Markdown. The matrix was rerun against the final 52,983-byte zip after the compliance fixes; all four returned 200 for home, post query, and search.
 
 
 ## 4. Endpoint results
