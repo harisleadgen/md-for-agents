@@ -1,6 +1,6 @@
 # md-for-agents
 
-Serve clean Markdown to AI agents from a Node.js site. Published as @harisgg88/md-for-agents.
+Serve clean Markdown to AI agents from a Node.js site. Package name: `@harisgg88/md-for-agents`.
 
 `md-for-agents` adds:
 
@@ -23,14 +23,16 @@ It works with any Node HTTP server. Express and Connect can use the handler dire
 
 ## Install
 
-```bash
-npm install @harisgg88/md-for-agents
-```
-
-If the npm registry is unavailable, install the release tarball:
+Install the release tarball until the npm listing is live:
 
 ```bash
 npm install https://github.com/harisleadgen/md-for-agents/releases/download/node-v0.1.0/harisgg88-md-for-agents-0.1.0.tgz
+```
+
+Once the npm listing is live:
+
+```bash
+npm install @harisgg88/md-for-agents
 ```
 
 ## Express

@@ -7,10 +7,10 @@ The .md for Agents plugin serves clean Markdown to AI agents while leaving the n
 ## Two packages
 
 - **WordPress plugin:** this repository root, installed from the release zip.
-- **Node.js package:** [`node/`](node/README.md), published as `md-for-agents` on npm.
+- **Node.js package:** [`node/`](node/README.md), published as `@harisgg88/md-for-agents`. The npm listing is pending; the release tarball is available now.
 
 ```bash
-npm install @harisgg88/md-for-agents
+npm install https://github.com/harisleadgen/md-for-agents/releases/download/node-v0.1.0/harisgg88-md-for-agents-0.1.0.tgz
 ```
 
 The Node package serves Markdown from Express, plain Node, Markdown/HTML files, or the WordPress REST API. It also has a static build CLI for `llms.txt`, search indexes, and `.md` files.
