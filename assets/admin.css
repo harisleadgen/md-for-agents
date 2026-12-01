@@ -1,0 +1,163 @@
+.mdgate-wrap {
+	max-width: 1180px;
+}
+
+.mdgate-tagline {
+	color: #50575e;
+	margin-top: -4px;
+}
+
+.mdgate-tabs {
+	margin-bottom: 20px;
+}
+
+.mdgate-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+	margin-bottom: 16px;
+}
+
+.mdgate-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	box-sizing: border-box;
+	margin-bottom: 16px;
+	padding: 18px 20px;
+}
+
+.mdgate-grid .mdgate-card {
+	margin-bottom: 0;
+}
+
+.mdgate-card h2 {
+	font-size: 15px;
+	margin: 0 0 12px;
+}
+
+.mdgate-card p {
+	margin-top: 0;
+}
+
+.mdgate-label {
+	color: #50575e;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	margin-bottom: 2px;
+	text-transform: uppercase;
+}
+
+.mdgate-status {
+	border-radius: 50%;
+	display: inline-block;
+	height: 10px;
+	margin-right: 6px;
+	width: 10px;
+}
+
+.mdgate-status.is-on {
+	background: #00a32a;
+}
+
+.mdgate-status.is-off {
+	background: #d63638;
+}
+
+.mdgate-metrics {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+}
+
+.mdgate-metric {
+	display: flex;
+	flex-direction: column;
+	min-width: 110px;
+}
+
+.mdgate-metric-value {
+	font-size: 26px;
+	font-weight: 600;
+	line-height: 1.1;
+}
+
+.mdgate-metric-label {
+	color: #50575e;
+	font-size: 12px;
+	margin-top: 4px;
+}
+
+.mdgate-metrics-wide {
+	margin: 16px 0 8px;
+}
+
+.mdgate-range {
+	display: flex;
+	gap: 6px;
+	margin: 0 0 16px;
+}
+
+.mdgate-bars {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+.mdgate-bars th {
+	color: #50575e;
+	font-weight: 400;
+	padding: 4px 12px 4px 0;
+	text-align: left;
+	white-space: nowrap;
+	width: 70px;
+}
+
+.mdgate-bars td {
+	padding: 4px 0;
+	width: 100%;
+}
+
+.mdgate-bar {
+	background: #3858e9;
+	border-radius: 2px;
+	display: inline-block;
+	height: 12px;
+	min-width: 2px;
+	vertical-align: middle;
+}
+
+.mdgate-bar-value {
+	color: #50575e;
+	font-size: 12px;
+	margin-left: 8px;
+	vertical-align: middle;
+}
+
+.mdgate-inline {
+	display: inline-block;
+	margin: 0 18px 8px 0;
+}
+
+.mdgate-list {
+	list-style: disc;
+	margin-left: 20px;
+}
+
+.mdgate-list li {
+	margin-bottom: 6px;
+}
+
+.mdgate-wrap code {
+	word-break: break-all;
+}
+
+@media (max-width: 782px) {
+	.mdgate-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.mdgate-metric-value {
+		font-size: 22px;
+	}
+}

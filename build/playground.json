@@ -1,0 +1,29 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"landingPage": "/markdown-test/",
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginZipFile": {
+				"resource": "bundled",
+				"path": "mdgate.zip"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "mdgate/mdgate.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; $content = '<h2>Hello agents</h2><p>This is <strong>bold</strong> and <a href=\"/about/\">a link</a>.</p><table><thead><tr><th>Name</th><th>Value</th></tr></thead><tbody><tr><td>A</td><td>1</td></tr></tbody></table><pre><code class=\"language-php\">echo \"hi\";</code></pre>'; $id = wp_insert_post(array('post_title' => 'Markdown Test Post', 'post_name' => 'markdown-test', 'post_status' => 'publish', 'post_type' => 'post', 'post_content' => $content)); echo is_wp_error($id) ? $id->get_error_message() : 'created:' . $id;"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; $make = function( $title, $slug, $status, $password = '' ) { return wp_insert_post( array( 'post_title' => $title, 'post_name' => $slug, 'post_status' => $status, 'post_type' => 'post', 'post_content' => '<p>Hidden content marker: ' . $slug . '</p>', 'post_password' => $password ) ); }; $make( 'Draft Post', 'draft-post', 'draft' ); $make( 'Private Post', 'private-post', 'private' ); $make( 'Password Post', 'password-post', 'publish', 'secret' ); $hidden = $make( 'Optout Post', 'optout-post', 'publish' ); update_post_meta( $hidden, '_mdgate_disabled', '1' ); echo 'seeded';"
+		}
+	]
+}
