@@ -4,11 +4,22 @@ Agent-ready Markdown for your site.
 
 The .md for Agents plugin serves clean Markdown to AI agents while leaving the normal HTML site untouched. It adds `.md` URLs, `Accept: text/markdown` negotiation, YAML front matter, JSON-LD, agent search, `llms.txt`, analytics, and a downloadable Markdown corpus.
 
-## Requirements
+## Two packages
+
+- **WordPress plugin:** this repository root, installed from the release zip.
+- **Node.js package:** [`node/`](node/README.md), published as `md-for-agents` on npm.
+
+```bash
+npm install @harisgg88/md-for-agents
+```
+
+The Node package serves Markdown from Express, plain Node, Markdown/HTML files, or the WordPress REST API. It also has a static build CLI for `llms.txt`, search indexes, and `.md` files.
+
+## WordPress requirements
 
 - PHP 7.4 or later
 - WordPress 6.4 or later
-- No Composer, Node, API keys, or external services
+- No Composer, API keys, or external services
 
 ## Install
 

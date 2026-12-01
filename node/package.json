@@ -1,0 +1,76 @@
+{
+  "name": "@harisgg88/md-for-agents",
+  "version": "0.1.0",
+  "description": "Serve clean Markdown to AI agents from Node.js sites, with llms.txt, search, and a static export CLI.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "RankOnAI",
+    "url": "https://rankonaisearch.com/"
+  },
+  "homepage": "https://github.com/harisleadgen/md-for-agents/tree/main/node#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/harisleadgen/md-for-agents.git",
+    "directory": "node"
+  },
+  "bugs": {
+    "url": "https://github.com/harisleadgen/md-for-agents/issues"
+  },
+  "keywords": [
+    "markdown",
+    "ai",
+    "agents",
+    "llms",
+    "llms-txt",
+    "content-negotiation",
+    "middleware",
+    "express"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "md-for-agents": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "commander": "^15.1.0",
+    "gray-matter": "^4.0.3",
+    "linkedom": "^0.18.15",
+    "minisearch": "^7.2.0",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/turndown": "^5.0.6",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

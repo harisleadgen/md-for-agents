@@ -90,7 +90,7 @@ svn ci -m "Tag .md for Agents 0.2.1"
 
 The plugin goes live as soon as you commit to SVN. Do not commit until you are ready.
 
-Keep the main plugin file and `readme.txt` at the root of `trunk/`. Do not put them in a subfolder. Do not upload `build/`, `dist/`, `tests/`, `.git/`, `.agents/`, `README.md`, `SUBMISSION.md`, or `TEST-REPORT.md`.
+Keep the main plugin file and `readme.txt` at the root of `trunk/`. Do not put them in a subfolder. Do not upload `build/`, `dist/`, `node/`, `tests/`, `.git/`, `.agents/`, `README.md`, `SUBMISSION.md`, or `TEST-REPORT.md`.
 
 If you add directory art, put it in the top-level `assets/` folder, not in `trunk/assets/`:
 

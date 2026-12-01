@@ -17,4 +17,9 @@ skills-lock.json
 .DS_Store
 __MACOSX/
 node_modules/
+/node/node_modules/
+/node/dist/
+/node/coverage/
+/node/examples/dist/
+/node/*.tgz
 vendor/
